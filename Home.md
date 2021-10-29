@@ -18,7 +18,7 @@ Makes the cursor invisible.
 Normally, the terminal echos all user input; calling noecho() disables it.
 
 #### newwin()
-WINDOW* newwin(int num_rows, int num_columns, begin_y, begin_x). Returns a new WINDOW pointer of num_rows high and num_columns wide at position begin_y, begin_x.  All windows created reside in the stdscr (the standard screen) that is created by initscr().
+`WINDOW* newwin(int num_rows, int num_columns, begin_y, begin_x)`. Returns a new WINDOW pointer of num_rows high and num_columns wide at position begin_y, begin_x.  All windows created reside in the stdscr (the standard screen) that is created by initscr().
 
 #### keypad(WINDOW *win, bool bf)
 Enables the keypad for the specified window when bf = TRUE.
