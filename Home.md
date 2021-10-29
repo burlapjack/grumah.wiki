@@ -1,24 +1,28 @@
-### Using Ncurses
+### Ncurses
 Grumah uses the Ncurses library in order to easily interface with the terminal window.  
 Most Linux distrobutions include Ncurses by default. Simply adding #include <ncurses.h> is all that is required to use Ncurses.
 Also, make sure to link the Ncurses library with -lncurses.
 For more details including download information, check out [the author's website](https://invisible-island.net/ncurses/).
 The following is a list of recommended Ncurses initialization routines.
 
-#### initscr()
+##### initscr()
 In order to start Ncurses,  you must begin your program with initscr().  This is usually the first Ncurses routine called.
 
-#### cbreak()
+##### cbreak()
 Disables tty line-buffering.  Calling this routine is a must!
 
-#### curs_set(0)
+##### curs_set(0)
 Makes the cursor invisible.
 
-#### noecho()
+##### noecho()
 Normally, the terminal echos all user input; calling noecho() disables it.
 
-#### newwin()
-`WINDOW* newwin(int num_rows, int num_columns, begin_y, begin_x)`. Returns a new WINDOW pointer of num_rows high and num_columns wide at position begin_y, begin_x.  All windows created reside in the stdscr (the standard screen) that is created by initscr().
+##### newwin()
+```C
+WINDOW* newwin(int num_rows, int num_columns, begin_y, begin_x)
+```
 
-#### keypad(WINDOW *win, bool bf)
+Returns a new WINDOW pointer of num_rows high and num_columns wide at position begin_y, begin_x.  All windows created reside in the stdscr (the standard screen) that is created by initscr().  Make sure to de-allocate all the windows you create by calling `endwin(WINDOW *win)` at the end of your program.
+
+##### keypad(WINDOW *win, bool bf)
 Enables the keypad for the specified window when bf = TRUE.
