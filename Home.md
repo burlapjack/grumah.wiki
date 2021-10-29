@@ -1,5 +1,3 @@
-# Home
-
 ### Using Ncurses
 Grumah uses the Ncurses library in order to easily interface with the terminal window.  
 Most Linux distrobutions include Ncurses by default. Simply adding #include <ncurses.h> is all that is required to use Ncurses.
